@@ -339,10 +339,10 @@ function HierarchyLandingPage() {
 
         {/* Landing Page Header */}
         <div className="mt-5 border-b border-border pb-6">
-          <h1 className="font-display text-xs uppercase tracking-[0.2em] text-accent flex items-center gap-1.5">
+          <div className="font-display text-xs uppercase tracking-[0.2em] text-accent flex items-center gap-1.5">
             <Layers className="h-3.5 w-3.5" />
             {type.name} {category && `· ${category.name}`}
-          </h1>
+          </div>
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {family
               ? family.name

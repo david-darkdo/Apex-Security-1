@@ -232,14 +232,14 @@ export const Route = createFileRoute("/$")({
     let description = "";
 
     if (family) {
-      title = `${family.name} Collection — Premium ${category.name} | Apex Security`;
-      description = `Explore ${family.name} ${category.name.toLowerCase()} products from Apex Security. Compare listed models, materials, finishes and product details in Abuja, Nigeria.`;
+      title = `${family.name} Collection in Abuja | ${category.name} Prices - Apex Security`;
+      description = `Explore ${family.name} ${category.name.toLowerCase()} in Abuja, FCT. Compare available products, specifications and listed prices, or enquire with Apex Security for a current quote.`;
     } else if (subcategory) {
-      title = `Security ${subcategory.name} ${category.name} ${type.name} | Apex Security`;
-      description = `Browse ${subcategory.name} ${category.name.toLowerCase()} products at Apex Security. Review available models and listed product details in Abuja, Nigeria.`;
+      title = `${subcategory.name} in Abuja | Prices & Products - Apex Security`;
+      description = `Explore ${subcategory.name} in Abuja, Nigeria. Browse available ${category.name.toLowerCase()} products, compare specifications and check listed prices. Contact Apex Security for current availability and quotations.`;
     } else if (category) {
-      title = `Premium ${category.name} ${type.name} | Apex Security`;
-      description = `Explore ${category.name} ${type.name.toLowerCase()} from Apex Security. Compare available products, specifications and designs for homes and businesses in Nigeria.`;
+      title = `${category.name} in Abuja | Prices & Products - Apex Security`;
+      description = `Explore ${category.name.toLowerCase()} in Abuja, FCT. Browse available products, compare specifications and check listed prices. Contact Apex Security for current availability and quotations.`;
     } else {
       title = `${type.name} Catalog | Apex Security`;
       description = `Browse the Apex Security ${type.name.toLowerCase()} catalogue. Explore listed products, specifications and available designs for residential and commercial projects in Nigeria.`;
@@ -343,12 +343,20 @@ function HierarchyLandingPage() {
             <Layers className="h-3.5 w-3.5" />
             {type.name} {category && `· ${category.name}`}
           </h1>
-          <p className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {family ? family.name : subcategory ? subcategory.name : category ? category.name : type.name}
-          </p>
+          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {family
+              ? family.name
+              : subcategory
+                ? `${subcategory.name} in Abuja, FCT`
+                : category
+                  ? `${category.name} in Abuja, FCT`
+                  : type.name}
+          </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             {family?.custom_ai_prompt_override ||
-              `Explore ${family?.name || subcategory?.name || category?.name || type.name} products in the ${type.name.toLowerCase()} catalogue. Review the listed models and product details from Apex Security.`}
+              (subcategory || category
+                ? `Browse ${subcategory?.name || category?.name} products available from Apex Security in Abuja, Nigeria. Compare product specifications and listed prices where available, and contact us to confirm current stock, pricing and options.`
+                : `Explore ${type.name.toLowerCase()} products in the Apex Security catalogue. Review available models and product details.`)}
           </p>
         </div>
 

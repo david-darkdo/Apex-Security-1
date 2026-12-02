@@ -241,8 +241,16 @@ export const Route = createFileRoute("/$")({
       title = `${category.name} in Abuja | Prices & Products - Apex Security`;
       description = `Explore ${category.name.toLowerCase()} in Abuja, FCT. Browse available products, compare specifications and check listed prices. Contact Apex Security for current availability and quotations.`;
     } else {
-      title = `${type.name} Catalog | Apex Security`;
-      description = `Browse the Apex Security ${type.name.toLowerCase()} catalogue. Explore listed products, specifications and available designs for residential and commercial projects in Nigeria.`;
+      if (type.slug === "security") {
+        title = "Security Systems & Equipment Prices in Abuja, FCT, Nigeria | Apex Security";
+        description = "Find security systems in Abuja, FCT, Nigeria—CCTV and Wi-Fi cameras, smart locks, access control, intercoms, video door phones and solar street lights. Compare products and prices.";
+      } else if (type.slug === "doors") {
+        title = "Doors & Security Door Prices in Abuja, FCT, Nigeria | Apex Security";
+        description = "Explore interior and exterior doors in Abuja, FCT, Nigeria, including steel security, pivot, imported and locally made doors. Compare designs and prices.";
+      } else {
+        title = `${type.name} Catalog | Apex Security`;
+        description = `Browse the Apex Security ${type.name.toLowerCase()} catalogue. Explore listed products, specifications and available designs for residential and commercial projects in Nigeria.`;
+      }
     }
 
     const firstImage = loaderData.products[0]?.generated_studio_image || loaderData.products[0]?.image_url || "";
@@ -350,13 +358,21 @@ function HierarchyLandingPage() {
                 ? `${subcategory.name} in Abuja, FCT`
                 : category
                   ? `${category.name} in Abuja, FCT`
-                  : type.name}
+                  : type.slug === "security"
+                  ? "Security Systems & Equipment Prices in Abuja, FCT, Nigeria"
+                  : type.slug === "doors"
+                    ? "Doors & Security Door Prices in Abuja, FCT, Nigeria"
+                    : type.name}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             {family?.custom_ai_prompt_override ||
               (subcategory || category
                 ? `Browse ${subcategory?.name || category?.name} products available from Apex Security in Abuja, Nigeria. Compare product specifications and listed prices where available, and contact us to confirm current stock, pricing and options.`
-                : `Explore ${type.name.toLowerCase()} products in the Apex Security catalogue. Review available models and product details.`)}
+                : type.slug === "security"
+                  ? "Find CCTV and Wi-Fi cameras, smart locks, access-control systems, intercoms, video door phones and solar street lights in Abuja, FCT. Compare available products and prices."
+                  : type.slug === "doors"
+                    ? "Shop interior, exterior and steel security doors in Abuja, FCT. Explore imported and locally made designs, compare options and check prices."
+                    : `Explore ${type.name.toLowerCase()} products in the Apex Security catalogue. Review available models and product details.`)}
           </p>
         </div>
 
